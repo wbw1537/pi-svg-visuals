@@ -7,9 +7,9 @@
 ## Why Static Inline SVG?
 
 - **Permanently expanded inline**: Unlike extension tool cards (which hosts like `pi-web` collapse behind tool rows once a turn finishes), `` ```svg `` blocks stay **always visible** right beside your prose.
-- **Open-ended & anti-pattern-first**: Never restricts the model to a fixed menu of chart types or rigid rules on *when* to draw. Instead, it teaches calm, grey-first visual craft (*one figure, one claim*; depict the mechanism or geometry itself; open whitespace and `1px` hairlines; generous `13–16px` labels; zero nested-box or mega-dashboard clutter).
+- **Open-ended visual reasoning**: Encourages the model to encode meaning in geometry, choose its own visual form, and plan the layout around the focal insight. The visual count and placement follow the explanation; no fixed templates. Calm grey-first craft keeps each figure focused and readable.
 - **GUI-only auto-detection (`0` CLI/subagent tokens)**: Defaults to `auto` mode—automatically activates in `@agegr/pi-web`, RPC-based Pi GUIs (`ctx.mode === "rpc"`), and non-TTY embedded UI hosts, while injecting **0 tokens** in terminal CLI TUI (`pi`) and headless/subagent sessions (`!ctx.hasUI`).
-- **Compact & prompt-cache friendly**: Only ~680 tokens, injected via Pi's structured `before_agent_start` `systemPromptOptions.sections["svg_visuals"]` API (with automatic fallback to `systemPrompt` for `@mariozechner/pi-coding-agent` hosts). No extra `read SKILL.md` tool call before drawing.
+- **Compact & prompt-cache friendly**: Under 2,800 characters per theme, injected via Pi's structured `before_agent_start` `systemPromptOptions.sections["svg_visuals"]` API (with automatic fallback to `systemPrompt` for `@mariozechner/pi-coding-agent` hosts). No extra `read SKILL.md` tool call before drawing.
 - **Silent safety net**: Lexical XML-aware `message_end` auto-repair quietly fixes dropped closing `` ``` `` fences after `</svg>`, missing `xmlns`, and unescaped bare `&` without touching valid SVGs (including CDATA, comments, and quoted `>` attributes).
 - **Zero runtime dependencies**: Pure TypeScript loaded natively by Pi (`jiti`). Works on both `@earendil-works/pi-coding-agent` and `@mariozechner/pi-coding-agent`.
 
@@ -46,7 +46,7 @@ Preferences persist across restarts in `~/.pi/agent/pi-svg-visuals.json` (respec
 
 - `extensions/index.ts` — Pi extension (`before_agent_start` section injection, `message_end` SVG fence/XML auto-repair, `/svg` command, `--no-svg` flag, status pill).
 - `extensions/config.ts` — Persistent config + GUI host auto-detection (`detectGuiHost`).
-- `extensions/prompt.ts` — Compact (~680-token) open-ended craft prompt for `light`, `dark`, and `neutral` themes.
+- `extensions/prompt.ts` — Compact open-ended visual reasoning & craft prompt for `light`, `dark`, and `neutral` themes.
 - `extensions/svg-utils.ts` — Quote-, comment-, and CDATA-aware XML lexical scanner, repairer, validator, and collision-safe exporter.
 - `skills/svg-visuals/` — Optional bundled skill with non-exhaustive spacing & proportion benchmarks (never required before drawing).
 

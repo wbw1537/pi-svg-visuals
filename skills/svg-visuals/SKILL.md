@@ -12,10 +12,12 @@ This optional reference collects spacing and visual-restraint principles inspire
 
 1. **Full freedom of visual form**:
    - Never force a topic into a preset template or generic box-and-arrow flowchart.
+   - Encode meaning through position, spacing, size, direction, layers and change. Choose the combination that fits the subject; the examples below are cues rather than presets.
    - Draw the actual thing when helpful—a physical object, cross-section, geometric angle, spatial fit, before→after state change, curve with a labelled threshold, uncluttered flow, comparison table, or anything else that lets a reader grasp the idea in 2 seconds.
 2. **One figure, one claim**:
    - Keep each SVG light and focused on one point for the section it inhabits.
-   - Weave 2–3 small visuals across sections rather than building one crowded mega-infographic.
+   - Use as many focused visuals as the explanation benefits from; place each beside the relevant prose.
+   - Compose around the focal insight, reserving room for direct labels and clear connectors before drawing.
    - Let the visual carry its facts directly instead of duplicating an adjacent bullet list or Markdown heading.
 3. **Grey-first, achromatic chrome**:
    - Follow the active theme palette injected in `<svg_visuals>` (`light`, `dark`, or `neutral`). For example, in the **light** theme use graphite ink (`#111827`), muted labels (`#6b7280`), open whitespace, and `1px` hairlines (`#e5e7eb` / `#f1f5f9`); in the **dark** theme use the injected light ink (`#f8fafc`), muted (`#94a3b8`), and dark hairline (`#334155`). Always stay flat by conviction—zero shadows, zero box-inside-box borders.

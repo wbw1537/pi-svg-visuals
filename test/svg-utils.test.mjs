@@ -153,7 +153,14 @@ test("exportSvgBlocks writes valid .svg files to disk", () => {
 test("buildSvgVisualsPrompt supports all themes, stays compact, and preserves open-ended freedom", () => {
   for (const theme of ["light", "dark", "neutral"]) {
     const prompt = buildSvgVisualsPrompt(theme);
+    assert.ok(prompt.includes("Visual Reasoning"));
     assert.ok(prompt.includes("Anti-Patterns"));
+    assert.ok(prompt.includes("Let geometry carry meaning"));
+    assert.ok(prompt.includes("These are cues, not presets"));
+    assert.ok(prompt.includes("no extra tool or skill call is needed"));
+    assert.ok(prompt.includes("One figure, one claim"));
+    assert.ok(!prompt.includes("2–3"));
+    assert.ok(prompt.includes('viewBox="0 0 780 H"'));
     assert.ok(prompt.includes("H <= 560"));
     assert.ok(prompt.includes("You decide freely"));
     assert.ok(prompt.includes("never confine yourself to a fixed menu"));

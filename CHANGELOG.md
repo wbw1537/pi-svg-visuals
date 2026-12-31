@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- Shift the compact SVG prompt toward open-ended visual reasoning: encode meaning in geometry, plan composition, and let the explanation determine visual count and placement. Preserve theme palettes, the host rendering contract, and zero extra tool or skill calls.
+- Keep the per-theme prompt length budget and align the optional craft reference and tests with the revised guidance.
+
 ## [0.1.0] - 2026-12-30
 
 - Initial release of `pi-svg-visuals` for Pi GUI & Web-UI users.

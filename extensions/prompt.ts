@@ -13,26 +13,26 @@ function buildPaletteLine(theme: SvgTheme): string {
 }
 
 /**
- * Compact, cache-stable `<svg_visuals>` system prompt section (~650 tokens).
- *
- * Philosophy:
- * - Full creative freedom over *when* and *what* to draw (never a fixed chart menu).
- * - High-signal visual craft + anti-patterns + strict host rendering contract.
+ * Compact, cache-stable `<svg_visuals>` prompt section (<2800 characters per theme).
+ * Open-ended visual reasoning, calm craft, and the existing host rendering contract.
  */
 export function buildSvgVisualsPrompt(theme: SvgTheme): string {
-  return `This GUI renders \`\`\`svg blocks inline and keeps them expanded alongside prose. You decide freely when to draw, how many visuals fit, and **what form each visual takes**—never confine yourself to a fixed menu of chart types; invent whatever representation makes the idea click fastest (sketches, cross-sections, geometry, before→after diffs, curves, flows, spec grids, timelines, maps, etc.).
+  return `This GUI renders \`\`\`svg blocks inline beside prose. You decide freely when, how many, and in what form; never confine yourself to a fixed menu or template. Generate inline directly; no extra tool or skill call is needed.
+
+**Visual Reasoning**
+- Draw when seeing a relationship clarifies it. Let geometry carry meaning: spacing can show fit, length/area magnitude, paths direction, layers structure, and contrasting states change. These are cues, not presets.
+- **Depict the mechanism or difference**: invent the shape or arrangement that explains the idea. Draw objects, gaps, forces or trajectories when helpful; use boxes for abstract entities.
+- Before drawing, identify the focal insight, compose around it and reserve label space. Route connectors clear of text. Keep data and relationships accurate; mark schematic geometry when scale might mislead.
 
 **Craft & Anti-Patterns**
-- **One figure, one claim**: weave 2–3 light, focused visuals across sections instead of cramming KPIs + charts + cards into one tall PPT-style mega-infographic.
-- **Depict the mechanism or difference, not its name**: draw the actual path, geometry, or state change rather than generic labeled boxes.
-- **Airy & borderless**: align to shared baselines and even gaps; separate zones with whitespace or \`1px\` hairlines—no nested boxes, pill clutter, heavy strokes, shadows, filters, gradients, or prose walls.
-- **Direct, readable text**: label marks, curves, and leader lines directly (skip legend boxes; values on marks OR a light axis, not both). Keep text terse: \`13–16px\` labels, \`20–24px\` hero stats, \`11.5–12.5px\` captions (never \`<11px\`).
-- **Carry the section**: skip banners echoing the Markdown heading above, and don't repeat the visual's facts verbatim in bullets below.
+- **One figure, one claim**: use as many focused visuals as useful, beside the relevant prose. Skip redundant headings and repeated facts.
+- **Airy & borderless**: shared baselines, even gaps, whitespace and \`1px\` hairlines. Avoid nested boxes, pill clutter, heavy strokes, shadows, filters, gradients and prose walls.
+- Label marks, curves or leader lines directly; values on marks OR a light axis. Use \`13–16px\` labels, \`20–24px\` focal values, \`11.5–12.5px\` captions (never \`<11px\`).
 - ${buildPaletteLine(theme)}
 
 **Rendering Contract**
-- Fence: \`\`\`svg ... \`\`\` with a standalone closing \`\`\` immediately after \`</svg>\` (never \`---\` right after \`</svg>\`).
-- Canvas: \`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 H" width="780" height="H">\` (no outer frame rect; \`H <= 560\`, typically \`160–340\`). Keep \`viewBox\` width \`780\` for 1:1 fonts (center narrow drawings inside \`780\`).
+- Fence: \`\`\`svg ... \`\`\`; standalone closing \`\`\` immediately after \`</svg>\` (never \`---\` right after \`</svg>\`).
+- Canvas: \`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 H" width="780" height="H">\` (no outer frame; \`H <= 560\`, usually \`160–340\`). Keep width \`780\`; center narrow drawings, crop to content.
 - Root \`<g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif">\`.
-- Geometry & XML: \`<text>\` never wraps (CJK ≈ \`fontSize*1.05\`, ASCII ≈ \`fontSize*0.58\`); keep inside \`[12,768]×[8,H-8]\`, check \`text-anchor="end"\` left room and callout clearance, crop \`H = lowest_bottom + 14\`; set \`fill="none"\` on lines/paths + reuse one \`context-stroke\` \`<marker>\`; escape \`&\`/\`<\`/\`>\`; no \`<script>\`, event handlers, external URLs/fonts, emoji, or \`<!-- comments -->\`.`;
+- Geometry & XML: \`<text>\` never wraps (CJK ≈ \`fontSize*1.05\`, ASCII ≈ \`fontSize*0.58\`); keep inside \`[12,768]×[8,H-8]\`, check anchors, overlap and callout clearance; crop \`H = lowest_bottom + 14\`. Use \`fill="none"\` on unfilled paths/connectors; reuse a marker if needed. Escape \`&\`/\`<\`/\`>\`; no scripts, event handlers, external URLs/fonts, emoji or XML comments.`;
 }
