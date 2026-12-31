@@ -1,13 +1,43 @@
 # pi-svg-visuals
 
+**English** · [简体中文](README.zh-CN.md)
+
 **Calm, ChatGPT-style inline static SVG visuals for Pi GUI and Web-UI users.**
 
 `pi-svg-visuals` is a lightweight, zero-runtime-dependency [Pi package](https://pi.dev/packages) that brings airy, native-feeling inline `` ```svg `` illustrations and diagrams to visual Pi frontends—including [`@agegr/pi-web`](https://github.com/agegr/pi-web), [`jmfederico/pi-web`](https://github.com/jmfederico/pi-web), [`pi-gui`](https://github.com/minghinmatthewlam/pi-gui), [`piclaw`](https://github.com/rcarmo/piclaw), and [`pi-webapp`](https://github.com/chengzhiyi/pi-webapp)—while staying completely silent (**0 tokens injected**) in plain terminal CLI `pi` and headless/subagent runs.
 
+## Examples
+
+All examples below were generated **zero-shot** inside `@agegr/pi-web` using `pi-svg-visuals` v0.1.1 without asking the model to draw an SVG:
+
+### Spatial Geometry & Fit
+
+*Comparing lateral forefoot clearance inside 102 mm vs. 108 mm ski boots — custom cross-section silhouettes with 1:1 gap callouts.*
+
+![Spatial geometry example: ski boot forefoot lateral clearance](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/example-spatial-fit.png)
+
+### Circuit Schematic & Mathematical Curve
+
+*5 V RC charging circuit (`10 kΩ`, `100 μF`) — schematic + stacked voltage-drop bars + exponential charging curve with the `1τ` tangent woven inline with math and prose.*
+
+![RC circuit schematic and exponential charging curve example](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/example-rc-circuit.png)
+
+### Systems Architecture & Fault Domains
+
+*Comparing two WireGuard tunnels to a single Frankfurt VPS (shared SPOF) against decoupled Frankfurt + Tokyo tunnels.*
+
+![Network architecture fault domain comparison example](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/example-network-architecture.png)
+
+### Abstract Concept Visualization
+
+*Why double-entry bookkeeping records only one expense across a credit card purchase and its later bank repayment.*
+
+![Double-entry bookkeeping credit card flow example](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/example-accounting-flow.png)
+
 ## Why Static Inline SVG?
 
 - **Permanently expanded inline**: Unlike extension tool cards (which hosts like `pi-web` collapse behind tool rows once a turn finishes), `` ```svg `` blocks stay **always visible** right beside your prose.
-- **Open-ended visual reasoning**: Encourages the model to encode meaning in geometry, choose its own visual form, and plan the layout around the focal insight. The visual count and placement follow the explanation; no fixed templates. Calm grey-first craft keeps each figure focused and readable.
+- **Open-ended visual reasoning**: Encourages the model to encode meaning in geometry, choose its own visual form, and plan the layout around the focal insight. Visual count and placement follow the explanation—no fixed templates. Calm grey-first craft keeps each figure focused and readable.
 - **GUI-only auto-detection (`0` CLI/subagent tokens)**: Defaults to `auto` mode—automatically activates in `@agegr/pi-web`, RPC-based Pi GUIs (`ctx.mode === "rpc"`), and non-TTY embedded UI hosts, while injecting **0 tokens** in terminal CLI TUI (`pi`) and headless/subagent sessions (`!ctx.hasUI`).
 - **Compact & prompt-cache friendly**: Under 2,800 characters per theme, injected via Pi's structured `before_agent_start` `systemPromptOptions.sections["svg_visuals"]` API (with automatic fallback to `systemPrompt` for `@mariozechner/pi-coding-agent` hosts). No extra `read SKILL.md` tool call before drawing.
 - **Silent safety net**: Lexical XML-aware `message_end` auto-repair quietly fixes dropped closing `` ``` `` fences after `</svg>`, missing `xmlns`, and unescaped bare `&` without touching valid SVGs (including CDATA, comments, and quoted `>` attributes).
@@ -48,7 +78,7 @@ Preferences persist across restarts in `~/.pi/agent/pi-svg-visuals.json` (respec
 - `extensions/config.ts` — Persistent config + GUI host auto-detection (`detectGuiHost`).
 - `extensions/prompt.ts` — Compact open-ended visual reasoning & craft prompt for `light`, `dark`, and `neutral` themes.
 - `extensions/svg-utils.ts` — Quote-, comment-, and CDATA-aware XML lexical scanner, repairer, validator, and collision-safe exporter.
-- `skills/svg-visuals/` — Optional bundled skill with non-exhaustive spacing & proportion benchmarks (never required before drawing).
+- `skills/svg-visuals/` — Optional bundled skill (`disable-model-invocation: true`, available via `/skill:svg-visuals`) with non-exhaustive spacing & proportion benchmarks.
 
 ## Development & Tests
 
