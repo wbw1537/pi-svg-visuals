@@ -6,9 +6,20 @@
 
 `pi-svg-visuals` is a lightweight, zero-runtime-dependency [Pi package](https://pi.dev/packages) that brings airy, native-feeling inline `` ```svg `` illustrations and diagrams to visual Pi frontends—including [`@agegr/pi-web`](https://github.com/agegr/pi-web), [`jmfederico/pi-web`](https://github.com/jmfederico/pi-web), [`pi-gui`](https://github.com/minghinmatthewlam/pi-gui), [`piclaw`](https://github.com/rcarmo/piclaw), and [`pi-webapp`](https://github.com/chengzhiyi/pi-webapp)—while staying completely silent (**0 tokens injected**) in plain terminal CLI `pi` and headless/subagent runs.
 
+## Token Overhead & Model Note
+
+> **Note:** Both the token benchmarks below and the showcase examples were measured using **Gemini 4 Neon** (`thinking: high`). Actual visual quality, layout accuracy, and reasoning-token usage depend heavily on the capabilities of your chosen model.
+
+| Scenario | Token Delta | Notes |
+| :--- | :---: | :--- |
+| **Terminal CLI `pi` & subagents** | **`0` tokens** | Auto-disabled (`activation: "auto"`); `0` tool schemas & `disable-model-invocation: true` on the bundled skill |
+| **GUI / Web-UI static prompt** | **`+803` input tokens** | `light` theme (2,733 chars; `dark`/`neutral` ~780 tokens); injected into a stable system section so multi-turn chats hit prompt cache |
+| **Visible SVG output (per figure)** | **`~+1,590` output tokens** | ~5,250 chars per SVG (~2,190 tokens/reply across 1–2 figures); `0` extra output when the model does not draw |
+| **Reasoning overhead (`thinking: high`)** | **`~+5k–19k` output tokens** | Across an 8-prompt zero-shot benchmark, total output rose by `+12,850` tokens on average (~83% thinking tokens for geometry/layout planning); lower thinking levels reduce this substantially |
+
 ## Examples
 
-All examples below were generated **zero-shot** inside `@agegr/pi-web` using `pi-svg-visuals` v0.1.1 without asking the model to draw an SVG:
+All examples below were generated **zero-shot** with **Gemini 4 Neon** inside `@agegr/pi-web` using `pi-svg-visuals` v0.1.1 without asking the model to draw an SVG:
 
 ### Optical Geometry & Perspective Compression
 

@@ -6,9 +6,20 @@
 
 `pi-svg-visuals` 是一个轻量、零运行时依赖的 [Pi 社区包](https://pi.dev/packages)，为各类可视化 Pi 前端带来清爽、原生感十足的内联 `` ```svg `` 图示与解释卡片——支持 [`@agegr/pi-web`](https://github.com/agegr/pi-web)、[`jmfederico/pi-web`](https://github.com/jmfederico/pi-web)、[`pi-gui`](https://github.com/minghinmatthewlam/pi-gui)、[`piclaw`](https://github.com/rcarmo/piclaw) 和 [`pi-webapp`](https://github.com/chengzhiyi/pi-webapp)——同时在纯终端 CLI `pi` 及无头/子代理（subagent）会话中保持**完全静默（0 token 注入）**。
 
+## Token 开销与模型说明
+
+> **说明**：以下 Token 统计数据与页面中的全部效果截图均基于 **Gemini 4 Neon**（`thinking: high`）实测得到。实际 SVG 绘图质量、空间几何准确度与思考开销高度取决于所选用底层模型的能力。
+
+| 场景 | Token 增量 | 说明 |
+| :--- | :---: | :--- |
+| **终端 CLI `pi` / 所有 Subagent** | **`0` tokens** | 默认 `auto` 自动静默；注册工具数为 `0`，内置 `SKILL.md` 关闭模型自动注入 |
+| **GUI / Web-UI 静态提示词** | **`+803` input tokens** | `light` 主题（2,733 字符；`dark`/`neutral` 约 ~780 tokens）；注入固定系统段落，多轮对话直接命中 Prompt Cache |
+| **画图时的可见 SVG 源码（每张图）** | **`~+1,590` output tokens** | 单图约 5,250 字符（1–2 图回答平均约 ~2,190 tokens）；不画图时输出增量为 `0` |
+| **思考开销（`thinking: high`）** | **`~+5k–19k` output tokens** | 8 题零样本评测中，开启画图后总输出平均增加 `+12,850` tokens（其中约 83% 用于推演坐标与排版）；调低 thinking 档位会显著下降 |
+
 ## 真实效果展示
 
-以下所有案例均在 `@agegr/pi-web` 中使用 `pi-svg-visuals` v0.1.1 **零样本自然生成**，提问时未要求模型绘制任何 SVG：
+以下所有案例均由 **Gemini 4 Neon** 在 `@agegr/pi-web` 中配合 `pi-svg-visuals` v0.1.1 **零样本自然生成**，提问时未要求模型绘制任何 SVG：
 
 ### 光学成像几何与长焦压缩感
 
