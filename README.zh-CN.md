@@ -10,6 +10,12 @@
 
 以下所有案例均在 `@agegr/pi-web` 中使用 `pi-svg-visuals` v0.1.1 **零样本自然生成**，提问时未要求模型绘制任何 SVG：
 
+### 光学成像几何与长焦压缩感
+
+*为什么 35 mm 与 135 mm 镜头在保持人物画面大小一致时，背景大小迥异——1:1 视场锥光路、3:2 实拍构图对比与背景缩放系数曲线 `k = d / (d + Δd)`。*
+
+![光学几何示例：35mm 与 135mm 镜头视场锥及背景缩放曲线](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/example-optics-geometry.png)
+
 ### 空间几何与贴合间隙
 
 *对比 102 mm 与 108 mm 雪鞋内部前掌横向余量——自定义横截面轮廓 + 1:1 间隙尺寸标注。*
@@ -21,12 +27,6 @@
 *5 V 直流电源经 10 kΩ 电阻向 100 μF 电容充电——电路原理图、驱动压差柱状图、指数充电曲线与 `1τ` 切线和公式正文自然融合。*
 
 ![电子电路与数学曲线示例：RC 电容充电与时间常数 τ](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/example-rc-circuit.png)
-
-### 系统架构与故障域对比
-
-*对比双隧道连向同一台法兰克福 VPS（单点故障重叠）与法兰克福 + 东京跨地域双 VPS 的独立故障域。*
-
-![软件架构示例：WireGuard 隧道故障域对比](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/example-network-architecture.png)
 
 ### 抽象概念可视化
 

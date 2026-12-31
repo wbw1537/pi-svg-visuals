@@ -10,6 +10,12 @@
 
 All examples below were generated **zero-shot** inside `@agegr/pi-web` using `pi-svg-visuals` v0.1.1 without asking the model to draw an SVG:
 
+### Optical Geometry & Perspective Compression
+
+*Why 35 mm vs. 135 mm lenses make the background look dramatically different when keeping the subject the same size — 1:1 field-of-view cones, 3:2 framing previews, and the background scaling curve `k = d / (d + Δd)`.*
+
+![Optical geometry example: 35mm vs 135mm lens perspective and background scaling](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/example-optics-geometry.png)
+
 ### Spatial Geometry & Fit
 
 *Comparing lateral forefoot clearance inside 102 mm vs. 108 mm ski boots — custom cross-section silhouettes with 1:1 gap callouts.*
@@ -21,12 +27,6 @@ All examples below were generated **zero-shot** inside `@agegr/pi-web` using `pi
 *5 V RC charging circuit (`10 kΩ`, `100 μF`) — schematic + stacked voltage-drop bars + exponential charging curve with the `1τ` tangent woven inline with math and prose.*
 
 ![RC circuit schematic and exponential charging curve example](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/example-rc-circuit.png)
-
-### Systems Architecture & Fault Domains
-
-*Comparing two WireGuard tunnels to a single Frankfurt VPS (shared SPOF) against decoupled Frankfurt + Tokyo tunnels.*
-
-![Network architecture fault domain comparison example](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/example-network-architecture.png)
 
 ### Abstract Concept Visualization
 
