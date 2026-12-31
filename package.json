@@ -1,0 +1,70 @@
+{
+  "name": "pi-svg-visuals",
+  "version": "0.1.0",
+  "description": "Calm, ChatGPT-style inline static SVG visuals for Pi GUI and Web-UI users (pi-web, pi-gui, piclaw, pi-webapp)",
+  "type": "module",
+  "license": "MIT",
+  "author": "wbw1537",
+  "homepage": "https://github.com/wbw1537/pi-svg-visuals#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wbw1537/pi-svg-visuals.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wbw1537/pi-svg-visuals/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "pi-coding-agent",
+    "pi-web",
+    "pi-gui",
+    "svg",
+    "visuals",
+    "diagrams"
+  ],
+  "files": [
+    "extensions",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/index.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@mariozechner/pi-coding-agent": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-agent-core": {
+      "optional": true
+    },
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    },
+    "@mariozechner/pi-coding-agent": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.12.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test \"test/**/*.test.mjs\"",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test"
+  }
+}
