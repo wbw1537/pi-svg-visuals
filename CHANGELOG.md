@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.1.1] - 2026-12-31
 
 - Shift the compact SVG prompt toward open-ended visual reasoning: encode meaning in geometry, plan composition, and let the explanation determine visual count and placement. Preserve theme palettes, the host rendering contract, and zero extra tool or skill calls.
 - Keep the per-theme prompt length budget and align the optional craft reference and tests with the revised guidance.

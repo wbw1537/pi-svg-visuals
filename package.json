@@ -1,6 +1,6 @@
 {
   "name": "pi-svg-visuals",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Calm, ChatGPT-style inline static SVG visuals for Pi GUI and Web-UI users (pi-web, pi-gui, piclaw, pi-webapp)",
   "type": "module",
   "license": "MIT",
