@@ -14,25 +14,25 @@ All examples below were generated **zero-shot** inside `@agegr/pi-web` using `pi
 
 *Why 35 mm vs. 135 mm lenses make the background look dramatically different when keeping the subject the same size — 1:1 field-of-view cones, 3:2 framing previews, and the background scaling curve `k = d / (d + Δd)`.*
 
-![Optical geometry example: 35mm vs 135mm lens perspective and background scaling](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/example-optics-geometry.png)
+![Optical geometry example: 35mm vs 135mm lens perspective and background scaling](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/en/example-optics-geometry.png)
 
 ### Spatial Geometry & Fit
 
 *Comparing lateral forefoot clearance inside 102 mm vs. 108 mm ski boots — custom cross-section silhouettes with 1:1 gap callouts.*
 
-![Spatial geometry example: ski boot forefoot lateral clearance](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/example-spatial-fit.png)
+![Spatial geometry example: ski boot forefoot lateral clearance](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/en/example-spatial-fit.png)
 
 ### Circuit Schematic & Mathematical Curve
 
 *5 V RC charging circuit (`10 kΩ`, `100 μF`) — schematic + stacked voltage-drop bars + exponential charging curve with the `1τ` tangent woven inline with math and prose.*
 
-![RC circuit schematic and exponential charging curve example](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/example-rc-circuit.png)
+![RC circuit schematic and exponential charging curve example](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/en/example-rc-circuit.png)
 
 ### Abstract Concept Visualization
 
 *Why double-entry bookkeeping records only one expense across a credit card purchase and its later bank repayment.*
 
-![Double-entry bookkeeping credit card flow example](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/example-accounting-flow.png)
+![Double-entry bookkeeping credit card flow example](https://raw.githubusercontent.com/wbw1537/pi-svg-visuals/main/assets/en/example-accounting-flow.png)
 
 ## Why Static Inline SVG?
 
